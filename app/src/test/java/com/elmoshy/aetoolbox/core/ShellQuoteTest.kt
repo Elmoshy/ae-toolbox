@@ -9,7 +9,7 @@ class ShellQuoteTest {
     fun quotesSpacesAndSymbols() {
         assertEquals("'hello world'", ShellQuote.quote("hello world"))
         assertEquals("'a'\\''b'", ShellQuote.quote("a'b"))
-        assertEquals("'$HOME'", ShellQuote.quote("$HOME"))
+        assertEquals("'\$HOME'", ShellQuote.quote("\$HOME"))
         assertEquals("''", ShellQuote.quote(""))
     }
 
