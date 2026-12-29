@@ -39,21 +39,6 @@ jobs:
             printf 'KEYSTORE_ALIAS_PASSWORD=%s\n' "${{ secrets.KEYSTORE_ALIAS_PASSWORD }}" >> signing.properties
             printf 'KEYSTORE_FILE=%s\n' "$GITHUB_WORKSPACE/key.jks" >> signing.properties
             printf '%s' "$KEYSTORE_B64" | base64 --decode > key.jks
-          else
-            keytool -genkeypair \
-              -keystore "$GITHUB_WORKSPACE/debug-signing.jks" \
-              -storetype PKCS12 \
-              -storepass android \
-              -keypass android \
-              -alias androiddebugkey \
-              -keyalg RSA \
-              -keysize 2048 \
-              -validity 10000 \
-              -dname "CN=Android Debug,O=Android,C=US"
-            printf 'KEYSTORE_PASSWORD=android\n' > signing.properties
-            printf 'KEYSTORE_ALIAS=androiddebugkey\n' >> signing.properties
-            printf 'KEYSTORE_ALIAS_PASSWORD=android\n' >> signing.properties
-            printf 'KEYSTORE_FILE=%s\n' "$GITHUB_WORKSPACE/debug-signing.jks" >> signing.properties
           fi
 
       - name: Set up Gradle
