@@ -49,7 +49,7 @@
     <string name="tool_display_name">Display</string>
     <string name="tool_display_desc">Resolution, density and refresh rate overrides.</string>
     <string name="tool_rotation_name">Rotation</string>
-    <string name="tool_rotation_desc">Lock the orientation, and override one app's.</string>
+    <string name="tool_rotation_desc">Lock the orientation, and override one app\'s.</string>
     <string name="tool_sound_lock_name">Sound lock</string>
     <string name="tool_sound_lock_desc">Force the ringer to silent, vibrate or normal.</string>
     <string name="tool_power_name">Power</string>
