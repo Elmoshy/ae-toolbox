@@ -46,7 +46,7 @@ android {
             }
         }
         release {
-            signingConfig signingConfigs.sign
+            signingConfig rootProject.file("signing.properties").exists() ? signingConfigs.sign : signingConfigs.debug
             minifyEnabled true
             shrinkResources true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
