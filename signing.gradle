@@ -1,0 +1,15 @@
+android {
+    signingConfigs {
+        sign {
+            def propsFile = rootProject.file("signing.properties")
+            if (propsFile.exists()) {
+                def props = new Properties()
+                propsFile.withInputStream { props.load(it) }
+                storeFile file(props.getProperty("KEYSTORE_FILE"))
+                storePassword props.getProperty("KEYSTORE_PASSWORD")
+                keyAlias props.getProperty("KEYSTORE_ALIAS")
+                keyPassword props.getProperty("KEYSTORE_ALIAS_PASSWORD")
+            }
+        }
+    }
+}

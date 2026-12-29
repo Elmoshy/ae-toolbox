@@ -1,0 +1,4 @@
+-keep class com.elmoshy.aetoolbox.shell.UserService { <init>(...); *; }
+-keep class com.elmoshy.aetoolbox.shell.ShellResult { *; }
+-keep interface com.elmoshy.aetoolbox.shell.IUserService { *; }
+-keep class com.elmoshy.aetoolbox.shell.IUserService$Stub { *; }
